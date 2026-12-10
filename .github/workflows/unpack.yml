@@ -28,17 +28,17 @@ jobs:
       - name: Fetch the Nile photographs
         run: |
           set -e
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Felucca%20on%20the%20Nile%20%2853709847874%29.jpg?width=1400' -o 'images/hero-felucca.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Nile%20%26%20Islands%20at%20Aswan.jpg?width=1400' -o 'images/aswan-islands.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Nile%20River%2C%20Felucca%20boats%2C%20Aswan%2C%20Egypt.jpg?width=1400' -o 'images/aswan-boats.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Sun%20set%20on%20the%20river%20Nile%20in%20Aswan%2C%20Egypt.jpg?width=1400' -o 'images/aswan-sunset2.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Templo%20de%20Luxor%2C%20Luxor%2C%20Egipto%2C%202022-04-01%2C%20DD%2018.jpg?width=1400' -o 'images/luxor.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Templo%20de%20Rams%C3%A9s%20II%2C%20Abu%20Simbel%2C%20Egipto%2C%202022-04-02%2C%20DD%2003.jpg?width=1400' -o 'images/abusimbel.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Templo%20de%20Karnak%2C%20Luxor%2C%20Egipto%2C%202022-04-03%2C%20DD%20144.jpg?width=1400' -o 'images/karnak.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Nubian%20Village%20at%20Aswan%20-%20panoramio.jpg?width=1400' -o 'images/nubian.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Nile%20Cruise%20Ships%20R06.jpg?width=1400' -o 'images/cruise.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Felucca%20R02.jpg?width=1400' -o 'images/felucca2.jpg'
-          curl -fsSL 'https://commons.wikimedia.org/wiki/Special:FilePath/Feluccas%20sailing%20the%20Nile%20at%20Aswan%20-%20panoramio.jpg?width=1400' -o 'images/felucca-sail.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Felucca%20on%20the%20Nile%20%2853709847874%29.jpg?width=1400' -o 'images/hero-felucca.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Nile%20%26%20Islands%20at%20Aswan.jpg?width=1400' -o 'images/aswan-islands.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Nile%20River%2C%20Felucca%20boats%2C%20Aswan%2C%20Egypt.jpg?width=1400' -o 'images/aswan-boats.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Sun%20set%20on%20the%20river%20Nile%20in%20Aswan%2C%20Egypt.jpg?width=1400' -o 'images/aswan-sunset2.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Templo%20de%20Luxor%2C%20Luxor%2C%20Egipto%2C%202022-04-01%2C%20DD%2018.jpg?width=1400' -o 'images/luxor.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Templo%20de%20Rams%C3%A9s%20II%2C%20Abu%20Simbel%2C%20Egipto%2C%202022-04-02%2C%20DD%2003.jpg?width=1400' -o 'images/abusimbel.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Templo%20de%20Karnak%2C%20Luxor%2C%20Egipto%2C%202022-04-03%2C%20DD%20144.jpg?width=1400' -o 'images/karnak.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Nubian%20Village%20at%20Aswan%20-%20panoramio.jpg?width=1400' -o 'images/nubian.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Nile%20Cruise%20Ships%20R06.jpg?width=1400' -o 'images/cruise.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Felucca%20R02.jpg?width=1400' -o 'images/felucca2.jpg'
+          curl -fsSL --retry 3 -A 'nile-voyage-site/1.0 (student project; contact antonymohab on GitHub)' 'https://commons.wikimedia.org/wiki/Special:FilePath/Feluccas%20sailing%20the%20Nile%20at%20Aswan%20-%20panoramio.jpg?width=1400' -o 'images/felucca-sail.jpg'
       - name: Commit the site and remove this workflow
         run: |
           set -e
