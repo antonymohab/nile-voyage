@@ -1,0 +1,572 @@
+/* =====================================================================
+   Nile Voyage - shared stylesheet
+   One stylesheet for every page. Plain CSS, no frameworks.
+   Palette and type follow the sign-in page: cream card, serif headings,
+   thin-bordered fields, gold calls to action, Nile photography behind.
+   ===================================================================== */
+
+/* ---------- 1. Base ---------- */
+:root {
+  --ink: #241d13;
+  --body: #4a4135;
+  --muted: #7a7060;
+  --cream: #faf5ea;
+  --card: #fffdf8;
+  --line: #ded4c1;
+  --line-strong: #c9bfa9;
+  --gold: #c1912a;
+  --gold-dark: #a3771c;
+  --gold-soft: #f3e6c6;
+  --footer: #1f1810;
+  --shadow-card: 0 18px 44px rgba(52, 36, 12, 0.10);
+  --shadow-lift: 0 22px 50px rgba(52, 36, 12, 0.16);
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --text: "Lora", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--body);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+
+h1 { font-size: 46px; }
+h2 { font-size: 32px; }
+h3 { font-size: 21px; }
+
+p { margin: 0 0 16px; }
+
+a { color: var(--gold-dark); text-decoration: none; }
+a:hover { color: var(--gold); }
+
+img { display: block; max-width: 100%; }
+
+.container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 26px; }
+.narrow { max-width: 860px; }
+
+.eyebrow {
+  font-family: var(--text);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 10px;
+}
+
+.lead { font-size: 18px; color: var(--body); }
+.small { font-size: 14px; color: var(--muted); }
+.center { text-align: center; }
+
+/* ---------- 2. Buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 13px 34px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(163, 119, 28, 0.25);
+}
+.btn-gold:hover { background: var(--gold-dark); color: #fff; }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--gold);
+  color: var(--gold-dark);
+}
+.btn-outline:hover { background: var(--gold-soft); color: var(--gold-dark); }
+
+.btn-quiet {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--body);
+}
+.btn-quiet:hover { border-color: var(--gold); color: var(--gold-dark); }
+
+.btn-block { display: block; width: 100%; text-align: center; }
+.btn-small { padding: 9px 20px; font-size: 14px; }
+
+/* ---------- 3. Header over the hero ---------- */
+.site-header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 40px;
+  background: linear-gradient(to bottom, rgba(24, 16, 6, 0.45), rgba(24, 16, 6, 0));
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.brand span { color: #e6c477; }
+
+.site-nav { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+
+.site-nav a {
+  color: #fdf8ee;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+}
+.site-nav a:hover { color: #fff; border-bottom-color: #e6c477; }
+.site-nav a.active { color: #fff; border-bottom-color: #e6c477; }
+
+.nav-account {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  padding: 7px 16px !important;
+}
+.nav-account:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff !important; }
+
+.cart-link { position: relative; }
+.cart-count[hidden] { display: none; }
+.cart-count {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 5px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---------- 4. Hero ---------- */
+.hero {
+  position: relative;
+  background-position: center 62%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 620px;
+  padding: 140px 26px 90px;
+  text-align: center;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(48, 30, 10, 0.36), rgba(72, 46, 16, 0.20) 45%, rgba(38, 24, 8, 0.62));
+}
+
+.hero-inner { position: relative; z-index: 2; max-width: 780px; }
+
+.hero h1 {
+  color: #fff;
+  font-size: 58px;
+  margin-bottom: 18px;
+  text-shadow: 0 2px 18px rgba(20, 12, 2, 0.45);
+}
+
+.hero p {
+  font-size: 19px;
+  color: #f7efe2;
+  margin: 0 auto 30px;
+  max-width: 600px;
+  text-shadow: 0 1px 10px rgba(20, 12, 2, 0.45);
+}
+
+.hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.page-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 340px;
+  padding: 150px 26px 46px;
+  text-align: center;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(44, 28, 10, 0.42), rgba(44, 28, 10, 0.28) 55%, rgba(34, 21, 7, 0.74));
+}
+.page-hero-inner { position: relative; z-index: 2; max-width: 760px; }
+.page-hero h1 { color: #fff; font-size: 42px; margin-bottom: 8px; }
+.page-hero p { color: #f4ecdf; margin: 0; }
+
+/* ---------- 5. Sections ---------- */
+.section { padding: 78px 0; }
+.section-tight { padding: 52px 0; }
+.section-sand { background: #f3ecdf; }
+.section-head { max-width: 640px; margin: 0 auto 42px; text-align: center; }
+.section-head.left { margin-left: 0; text-align: left; }
+
+/* ---------- 6. Trip cards ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.trip-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.trip-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+
+.trip-card img { width: 100%; height: 205px; object-fit: cover; }
+
+.trip-body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
+.trip-body h3 { margin-bottom: 6px; }
+.trip-meta {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.trip-body p { font-size: 15px; color: var(--body); }
+.trip-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.price { font-family: var(--serif); font-size: 22px; color: var(--ink); }
+.price small { display: block; font-family: var(--text); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+
+/* ---------- 7. Feature strip ---------- */
+.feature-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.feature { padding: 6px 4px; }
+.feature h3 { font-size: 19px; margin-bottom: 8px; }
+.feature p { font-size: 15px; margin: 0; }
+.feature-num { font-family: var(--serif); font-size: 15px; color: var(--gold); letter-spacing: 0.14em; }
+
+/* ---------- 8. Split panel ---------- */
+.split {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 52px;
+  align-items: center;
+}
+.split img { border-radius: 12px; box-shadow: var(--shadow-card); width: 100%; height: 100%; max-height: 430px; object-fit: cover; }
+
+/* ---------- 9. Page card (cart, checkout, forms) ---------- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+  padding: 34px 36px;
+}
+.panel h2 { font-size: 26px; }
+
+.layout-aside {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---------- 10. Cart ---------- */
+.cart-item {
+  display: grid;
+  grid-template-columns: 118px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cart-item:last-child { border-bottom: 0; }
+.cart-item img { width: 118px; height: 84px; object-fit: cover; border-radius: 8px; }
+.cart-item h3 { font-size: 18px; margin-bottom: 4px; }
+.cart-item .small { margin: 0; }
+
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 6px; overflow: hidden; }
+.qty button {
+  width: 32px; height: 32px;
+  background: #fff;
+  border: 0;
+  color: var(--body);
+  font-size: 16px;
+  cursor: pointer;
+}
+.qty button:hover { background: var(--gold-soft); color: var(--gold-dark); }
+.qty span { min-width: 34px; text-align: center; font-size: 15px; }
+
+.line-total { font-family: var(--serif); font-size: 18px; color: var(--ink); text-align: right; }
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 15px;
+}
+.summary-row.total {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 16px;
+  font-family: var(--serif);
+  font-size: 21px;
+  color: var(--ink);
+}
+
+/* ---------- 11. Forms ---------- */
+.field { margin-bottom: 18px; }
+.field label { display: block; font-size: 15px; color: var(--ink); margin-bottom: 6px; }
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font-family: var(--text);
+  font-size: 15px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}
+.field input::placeholder,
+.field textarea::placeholder { color: #a49a89; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus { outline: 2px solid rgba(193, 145, 42, 0.35); border-color: var(--gold); }
+
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field-row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+
+.check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--body);
+  margin: 4px 0 22px;
+}
+.check-row label { display: inline-flex; align-items: center; gap: 8px; }
+.check-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--gold); }
+
+.form-note { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+/* ---------- 12. Auth pages (sign in / sign up) ---------- */
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 20px;
+  background-size: cover;
+  background-position: center;
+}
+
+.auth-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(58, 34, 8, 0.20), rgba(96, 60, 16, 0.10) 40%, rgba(44, 27, 8, 0.38));
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 406px;
+  background: #fdfbf6;
+  border-radius: 14px;
+  padding: 32px 32px 28px;
+  box-shadow: 0 26px 70px rgba(28, 18, 4, 0.34);
+}
+
+.auth-card h1 { font-size: 33px; margin-bottom: 14px; }
+.auth-sub { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 20px; line-height: 1.5; }
+
+.auth-card .field label { font-size: 15px; }
+.auth-card .btn-gold { margin-top: 4px; padding: 12px 46px; font-size: 17px; }
+.auth-actions { text-align: center; }
+
+.auth-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--ink);
+}
+.auth-foot a { color: var(--gold-dark); }
+
+.auth-brand {
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+/* ---------- 13. Trip detail ---------- */
+.detail-hero { min-height: 470px; align-items: flex-end; }
+.detail-body { display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: start; }
+
+.itinerary { list-style: none; margin: 0; padding: 0; }
+.itinerary li {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.itinerary li:last-child { border-bottom: 0; }
+.itinerary .day {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  padding-top: 4px;
+}
+.itinerary h3 { font-size: 18px; margin-bottom: 4px; }
+.itinerary p { font-size: 15px; margin: 0; }
+
+.include-list { list-style: none; margin: 0; padding: 0; }
+.include-list li { padding: 7px 0 7px 26px; position: relative; font-size: 15px; }
+.include-list li::before { content: "\2022"; position: absolute; left: 6px; color: var(--gold); }
+
+.booking-card { position: sticky; top: 24px; }
+.booking-card .price { font-size: 30px; margin-bottom: 4px; }
+
+/* ---------- 14. Footer ---------- */
+.site-footer {
+  background: var(--footer);
+  color: #ddd2c0;
+  padding: 62px 0 26px;
+  margin-top: 0;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 34px;
+}
+.site-footer h4 {
+  color: #f6ecda;
+  font-family: var(--serif);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.site-footer a { color: #ddd2c0; font-size: 14px; }
+.site-footer a:hover { color: #e6c477; }
+.site-footer p { font-size: 14px; color: #bdb2a0; }
+.footer-brand { font-family: var(--serif); font-size: 22px; color: #fff; margin-bottom: 12px; }
+.footer-brand span { color: #e6c477; }
+.footer-list { list-style: none; margin: 0; padding: 0; }
+.footer-list li { margin-bottom: 9px; }
+.footer-bottom {
+  margin-top: 42px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #a99e8c;
+}
+
+/* ---------- 15. Small helpers ---------- */
+.badge {
+  display: inline-block;
+  background: var(--gold-soft);
+  color: var(--gold-dark);
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rule { height: 1px; background: var(--line); border: 0; margin: 26px 0; }
+.stack-actions { display: flex; flex-direction: column; gap: 10px; }
+.mt-0 { margin-top: 0; }
+
+/* ---------- 16. Responsive ---------- */
+@media (max-width: 980px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-row { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .split, .detail-body, .layout-aside { grid-template-columns: 1fr; }
+  .booking-card { position: static; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 44px; }
+}
+
+@media (max-width: 700px) {
+  body { font-size: 15px; }
+  .site-header { flex-direction: column; gap: 12px; padding: 16px 20px; }
+  .site-nav { gap: 16px; justify-content: center; }
+  .site-nav a { font-size: 13px; }
+  .hero { min-height: 520px; padding: 170px 20px 70px; }
+  .hero h1 { font-size: 34px; }
+  .hero p { font-size: 16px; }
+  .page-hero { min-height: 280px; padding-top: 170px; }
+  .page-hero h1 { font-size: 30px; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 25px; }
+  .section { padding: 52px 0; }
+  .container { padding: 0 18px; }
+  .card-grid { grid-template-columns: 1fr; }
+  .feature-row { grid-template-columns: 1fr; }
+  .panel { padding: 24px 20px; }
+  .cart-item { grid-template-columns: 88px 1fr; }
+  .cart-item img { width: 88px; height: 66px; }
+  .line-total { grid-column: 2; text-align: left; }
+  .field-row, .field-row-3 { grid-template-columns: 1fr; }
+  .auth-card { padding: 26px 22px 22px; }
+  .auth-foot { flex-direction: column; align-items: flex-start; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .itinerary li { grid-template-columns: 1fr; gap: 4px; }
+}

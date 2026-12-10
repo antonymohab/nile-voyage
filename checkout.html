@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Nile Voyage</title>
+<meta name="description" content="Confirm your details and hold your place on the boat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="index.html">Nile <span>Voyage</span></a>
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="trips.html">Trips</a>
+      <a href="about.html">About</a>
+      <a class="cart-link" href="cart.html">Cart<span class="cart-count" data-cart-count hidden>0</span></a>
+      <a class="nav-account" href="signin.html">Sign in</a>
+    </nav>
+  </header>
+
+  <section class="page-hero" style="background-image:url('images/felucca2.jpg');background-position:center 45%')">
+    <div class="page-hero-inner">
+      <h1>Checkout</h1>
+      <p>Two minutes to a held place on the boat.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container layout-aside">
+      <form class="panel" action="#" method="post" novalidate>
+        <h2>Who is travelling</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="first-name">First name</label>
+            <input id="first-name" name="first-name" type="text" placeholder="Antony" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="last-name">Last name</label>
+            <input id="last-name" name="last-name" type="text" placeholder="Mohab" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="phone">Mobile</label>
+          <input id="phone" name="phone" type="tel" placeholder="+20 1XX XXX XXXX" autocomplete="tel">
+        </div>
+
+        <h2 style="margin-top:30px">Trip details</h2>
+        <div class="field-row">
+          <div class="field">
+            <label for="departure">Departure date</label>
+            <select id="departure" name="departure">
+              <option>Sat 9 January 2027</option>
+              <option>Sat 23 January 2027</option>
+              <option>Sat 6 February 2027</option>
+              <option>Sat 20 February 2027</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="travellers">Travellers</label>
+            <select id="travellers" name="travellers">
+              <option>1 traveller</option>
+              <option>2 travellers</option>
+              <option>3 travellers</option>
+              <option>4 travellers</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="notes">Anything we should know? (optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Dietary needs, a birthday on board, a late arrival"></textarea>
+        </div>
+
+        <h2 style="margin-top:30px">Payment</h2>
+        <p class="small">A 25% deposit is charged today. The rest is due two weeks before departure.</p>
+        <div class="field">
+          <label for="card-name">Name on card</label>
+          <input id="card-name" name="card-name" type="text" placeholder="ANTONY MOHAB" autocomplete="cc-name">
+        </div>
+        <div class="field">
+          <label for="card-number">Card number</label>
+          <input id="card-number" name="card-number" type="text" inputmode="numeric" placeholder="4242 4242 4242 4242" autocomplete="cc-number">
+        </div>
+        <div class="field-row-3">
+          <div class="field">
+            <label for="card-expiry">Expiry</label>
+            <input id="card-expiry" name="card-expiry" type="text" placeholder="MM / YY" autocomplete="cc-exp">
+          </div>
+          <div class="field">
+            <label for="card-cvc">CVC</label>
+            <input id="card-cvc" name="card-cvc" type="text" inputmode="numeric" placeholder="123" autocomplete="cc-csc">
+          </div>
+        </div>
+        <div class="check-row" style="justify-content:flex-start">
+          <label><input type="checkbox" name="terms"> I accept the booking terms and the cancellation policy</label>
+        </div>
+        <button class="btn btn-gold" type="submit">Confirm booking</button>
+        <p class="form-note">This is a coursework demo. No card is charged and nothing is sent.</p>
+      </form>
+
+      <aside class="panel">
+        <h2>Your order</h2>
+        <div id="checkout-items">
+          <div class="cart-item" style="grid-template-columns:78px 1fr;padding-top:0">
+            <img src="images/cruise.jpg" alt="Nile cruise boat on the river" style="width:78px;height:60px">
+            <div>
+              <h3 style="font-size:16px">Nile Cruise: Luxor to Aswan</h3>
+              <p class="small">1 traveller</p>
+            </div>
+          </div>
+        </div>
+        <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">EGP 18,500</span></div>
+        <div class="summary-row"><span>Booking fee (2%)</span><span id="sum-fee">EGP 370</span></div>
+        <div class="summary-row total"><span>Deposit today</span><span id="sum-deposit">EGP 4,718</span></div>
+        <p class="form-note">Includes the guide, site tickets, meals on board and transfers.</p>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Nile <span>Voyage</span></div>
+          <p>Small-group journeys along the Nile, run by guides who grew up on its banks. Aswan, Luxor and the road south to Abu Simbel.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-list">
+            <li><a href="trips.html">All trips</a></li>
+            <li><a href="trip.html">Nile cruise</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul class="footer-list">
+            <li><a href="signin.html">Sign in</a></li>
+            <li><a href="signup.html">Create an account</a></li>
+            <li><a href="cart.html">Your cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Reach us</h4>
+          <ul class="footer-list">
+            <li><a href="mailto:hello@nilevoyage.example">hello@nilevoyage.example</a></li>
+            <li><a href="tel:+201000000000">+20 100 000 0000</a></li>
+            <li>15 Corniche El Nil, Aswan</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Nile Voyage. A student project for the E-Commerce course.</span>
+        <span>Photographs from Wikimedia Commons, credited in the README.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
