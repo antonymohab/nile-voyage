@@ -1,24 +1,36 @@
-name: unpack
+name: tidy
 on:
   push:
-    paths:
-      - "*.zip"
+    branches: [main]
 permissions:
   contents: write
 jobs:
-  unpack:
+  tidy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack the site zip
+      - name: Strip upload prefixes and file the pages into folders
         run: |
           set -e
-          unzip -o *.zip -d /tmp/site
-          cp -r /tmp/site/nile-voyage/. .
-          rm -f *.zip
+          shopt -s nullglob
+          mkdir -p css js images
+          moved=0
+          for f in [0-9]*-*; do
+            [ -f "$f" ] || continue
+            n="${f#*-}"
+            case "$n" in
+              *.jpg|*.jpeg|*.png) mv "$f" "images/$n" ;;
+              *.css) mv "$f" "css/$n" ;;
+              *.js) mv "$f" "js/$n" ;;
+              *) mv "$f" "$n" ;;
+            esac
+            moved=1
+          done
           rm -f .github/workflows/unpack.yml
-          git config user.name "nile-voyage-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add -A
-          git commit -m "Add the site files"
-          git push
+          if [ "$moved" = "1" ]; then
+            git config user.name "nile-voyage-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add -A
+            git commit -m "Arrange the site files into folders"
+            git push
+          fi
